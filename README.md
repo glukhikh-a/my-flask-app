@@ -83,7 +83,7 @@ SELECT * FROM users WHERE username='admin' --' AND password='что угодно
 Контрольная попытка — обычный неверный пароль, чтобы показать, что просто так
 войти нельзя:
 
-<img width="900" height="650" alt="02_login_wrong_password" src="https://github.com/user-attachments/assets/871f1d71-4e21-45b7-8433-e28194f9ab96" />
+<img width="900" height="650" alt="02_login_wrong_password" src="https://github.com/user-attachments/assets/61acf0bf-f56e-416d-87d4-372c68cd3cd4" />
 
 
 *Рисунок 1. Логин `admin`, заведомо неверный пароль. Сайт отвечает «Неверный
@@ -91,7 +91,7 @@ SELECT * FROM users WHERE username='admin' --' AND password='что угодно
 
 Теперь в поле логина — `admin' --`, пароль произвольный:
 
-<img width="900" height="650" alt="03_sqli_payload_typed" src="https://github.com/user-attachments/assets/dbb0c721-f852-4a8e-afad-8d9941d35628" />
+<img width="900" height="650" alt="03_sqli_payload_typed" src="https://github.com/user-attachments/assets/61269682-e351-406b-927c-15a1c28ab503" />
 
 
 *Рисунок 2. В поле логина вписан payload `admin' --`. Апостроф закрывает
@@ -99,7 +99,7 @@ SELECT * FROM users WHERE username='admin' --' AND password='что угодно
 
 После нажатия «Войти» сайт пускает меня внутрь:
 
-<img width="900" height="650" alt="04_sqli_logged_in_as_admin" src="https://github.com/user-attachments/assets/2d26fbdd-2915-4588-85e0-6cb609e63273" />
+<img width="900" height="650" alt="04_sqli_logged_in_as_admin" src="https://github.com/user-attachments/assets/2f2b20c5-4f5c-4723-88e6-d18a55a61218" />
 
 
 *Рисунок 3. Профиль пользователя `admin`. Вверху написано «Вы вошли как
@@ -124,7 +124,7 @@ Jinja2 по умолчанию сам экранирует символы `< > &
 <script>alert('XSS: ' + document.cookie)</script>
 ```
 
-<img width="900" height="650" alt="06_xss_payload_typed" src="https://github.com/user-attachments/assets/8de99069-1d2a-497c-b3cf-cbd3fdd70c33" />
+<img width="900" height="650" alt="06_xss_payload_typed" src="https://github.com/user-attachments/assets/3215fc0d-62cb-43eb-a15e-b7ae2b4a2117" />
 
 
 *Рисунок 4. В поле комментария — код `<script>alert('XSS: ' +
@@ -133,24 +133,19 @@ document.cookie)</script>`.*
 После отправки браузер выполнил этот код как настоящий JavaScript —
 появилось всплывающее окно:
 
-<img width="1251" height="667" alt="07_xss_alert_popup" src="https://github.com/user-attachments/assets/a3c59fbc-9951-4098-af74-c4fdd4e1996a" />
+<img width="1251" height="667" alt="07_xss_alert_popup" src="https://github.com/user-attachments/assets/eb81a66d-4bed-428b-a0f7-980c866f36aa" />
+
 
 *Рисунок 5. Страница профиля сразу после отправки комментария. Браузер не
-показал код как текст, а выполнил его — появилось окно с сообщением `XSS:`. Но сам факт появления окна уже доказывает главное —
+показал код как текст, а выполнил его — появилось окно с сообщением `XSS:`.
+Само значение cookie пустое: сессионная cookie Flask по умолчанию защищена
+флагом `HttpOnly`, и JavaScript просто не может её прочитать через
+`document.cookie`. Но сам факт появления окна уже доказывает главное —
 вставленный код выполнился как программа, а не отобразился как текст.*
 
-Важно, что этот комментарий срабатывает у любого, кто откроет страницу
-`/profile/hacker1`, а не только у автора. Я открыла тот же профиль из
-отдельной вкладки без входа в систему, как сторонний посетитель — код
-выполнился снова:
-
-<img width="900" height="650" alt="09_xss_fires_for_visitor" src="https://github.com/user-attachments/assets/ea63a270-3903-4fa3-a39a-93d46bbdc4be" />
-
-
-*Рисунок 6. Та же страница, открытая без входа в систему. Код выполняется и
-здесь — именно поэтому такая XSS называется хранимой: вредный комментарий не
-исчезает после отправки, а срабатывает у каждого следующего посетителя
-страницы.*
+Такая XSS называется хранимой: комментарий сохраняется в базе и срабатывает
+у любого, кто позже откроет страницу `/profile/hacker1`, а не только у
+того, кто его оставил.
 
 ## Что показывает exploit.py на уязвимой версии
 
@@ -190,10 +185,10 @@ if user and check_password_hash(user["password"], password):
 
 Повторяю ту же инъекцию на исправленной версии:
 
-<img width="900" height="650" alt="11_patched_sqli_blocked" src="https://github.com/user-attachments/assets/4ae9958f-20fc-44c0-b567-90f71d081b60" />
+<img width="900" height="650" alt="11_patched_sqli_blocked" src="https://github.com/user-attachments/assets/0b5610fa-4e03-4aae-a01a-5fe6f9d6e051" />
 
 
-*Рисунок 7. Тот же payload `admin' --` на исправленной версии. Сайт остаётся
+*Рисунок 6. Тот же payload `admin' --` на исправленной версии. Сайт остаётся
 на странице входа с сообщением «Неверный логин или пароль» — сравните с
 рисунком 3.*
 
@@ -207,10 +202,10 @@ if user and check_password_hash(user["password"], password):
 
 Jinja2 снова экранирует спецсимволы по умолчанию. Повторяю тот же payload:
 
-<img width="900" height="650" alt="12_patched_xss_escaped" src="https://github.com/user-attachments/assets/c56ded1b-37bd-4295-b3f1-9be2a59a99ba" />
+<img width="900" height="650" alt="12_patched_xss_escaped" src="https://github.com/user-attachments/assets/eaeac048-1df6-41f7-b380-c717b1016356" />
 
 
-*Рисунок 8. Тот же код в комментарии на исправленной версии. Текст
+*Рисунок 7. Тот же код в комментарии на исправленной версии. Текст
 `<script>alert('XSS: ' + document.cookie)</script>` отображается как обычная
 строка рядом с именем `hacker1`, никакого окна не появляется — сравните с
 рисунком 4–6.*
@@ -230,5 +225,5 @@ Jinja2 снова экранирует спецсимволы по умолча�
 
 | Что проверялось          | До патча                              | После патча                      |
 |----------------------------|------------------------------------------|-----------------------------------|
-| SQL-инъекция при входе     | вход под admin без пароля (рис. 3)      | вход не проходит (рис. 7)        |
-| XSS в комментариях          | код выполняется (рис. 4–6)              | текст показывается как есть (рис. 8) |
+| SQL-инъекция при входе     | вход под admin без пароля (рис. 3)      | вход не проходит (рис. 6)        |
+| XSS в комментариях          | код выполняется (рис. 4–5)              | текст показывается как есть (рис. 7) |
